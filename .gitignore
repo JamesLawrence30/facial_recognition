@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+
+# Directories containing user photos
+known_faces/
+known_faces_archive/
+tmp_face_review/

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facial Recognition</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Local Webcam + LM Studio</p>
+        <h1>Recognize your friends from the browser.</h1>
+        <p class="lede">
+          This view uses your browser's camera permission instead of Python's webcam access,
+          while keeping recognition local through LM Studio.
+        </p>
+      </section>
+
+      <section class="panel panel-video">
+        <div class="panel-head">
+          <div>
+            <p class="label">Camera</p>
+            <h2>Live Preview</h2>
+          </div>
+          <button id="cameraToggle" class="button button-primary">Start Camera</button>
+        </div>
+        <div class="video-wrap">
+          <video id="video" autoplay playsinline muted></video>
+          <div id="overlay" class="overlay"></div>
+          <div id="videoFallback" class="video-fallback">Camera preview will appear here.</div>
+        </div>
+        <p id="cameraStatus" class="status muted">Camera idle.</p>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="label">Enrollment</p>
+              <h2>Save Reference Faces</h2>
+            </div>
+          </div>
+          <label class="field">
+            <span>Friend name</span>
+            <input id="personName" type="text" placeholder="Alice" />
+          </label>
+          <button id="enrollButton" class="button">Capture Reference Photo</button>
+          <p id="enrollStatus" class="status muted">Capture a few clean front-facing shots per person.</p>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <p class="label">Recognition</p>
+              <h2>Identify Who's In View</h2>
+            </div>
+          </div>
+          <div class="actions">
+            <button id="recognizeOnce" class="button">Identify Once</button>
+            <button id="recognizeLoop" class="button button-primary">Start Live Scan</button>
+          </div>
+          <p id="recognizeStatus" class="status muted">Waiting to analyze a frame.</p>
+          <div id="resultsList" class="results-list"></div>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">Known Faces</p>
+            <h2>Enrolled People</h2>
+          </div>
+        </div>
+        <div id="peopleList" class="chips"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="label">System</p>
+            <h2>LM Studio Status</h2>
+          </div>
+        </div>
+        <p id="doctorStatus" class="status muted">Checking local services...</p>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
